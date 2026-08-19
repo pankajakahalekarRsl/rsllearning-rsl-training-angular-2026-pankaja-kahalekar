@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TaskflowHeader } from './taskflow-header/taskflow-header';
+import { TaskflowFooter } from './taskflow-footer/taskflow-footer';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  selector: 'pkahalek-root',
+  imports: [RouterOutlet, TaskflowHeader, TaskflowFooter],
+  templateUrl: './app.html'
 })
 export class App {
   protected readonly title = signal('taskflow');
