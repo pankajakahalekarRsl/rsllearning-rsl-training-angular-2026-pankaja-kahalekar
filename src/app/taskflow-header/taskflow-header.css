@@ -1,0 +1,26 @@
+header {
+  padding: 1rem 2rem;
+  background-color: #3774f8;
+  color: #ffff;
+  display:flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  height: 2rem;
+
+  border-radius: 50%;
+  background-color: white;
+  color: #2563eb;
+
+  font-size: 1.25rem;
+  font-weight: bold;
+}
