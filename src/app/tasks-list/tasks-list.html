@@ -1,0 +1,65 @@
+<div class="tasks-page">
+  <h2>Tasks</h2>
+  <p class="tasks-page__subtitle">
+    Manage your tasks and track their completion. You have completed {{ completedTaskCount() }} tasks.
+    {{ pendingTasks() }} are still pending.
+  </p>
+
+  @if (loading()) {
+    <p class="tasks-page__message">Loading tasks...</p>
+  } @else if (tasks().length === 0) {
+    <p class="tasks-page__message">No tasks found.</p>
+  } @else {
+    <div class="tasks-page__table-container">
+      <table class="tasks-page__tasks-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Toggle Status</th>
+            <th>View Details</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (task of tasks(); track task.id) {
+            <tr [class.tasks-page__completed]="task.completed">
+              <td class="tasks-page__task-title">
+                {{ task.title | titlecase }}
+              </td>
+
+              <td>
+                @if (task.completed) {
+                  <span class="tasks-page__status tasks-page__completed-status"> ✓ Completed </span>
+                } @else {
+                  <span class="tasks-page__status tasks-page__pending-status"> ✕ Pending </span>
+                }
+              </td>
+
+              <td>
+                <button type="button" class="tasks-page__toggle-button" (click)="toggleTask(task)">
+                  @if (task.completed) {
+                    Mark Pending
+                  } @else {
+                    Mark Complete
+                  }
+                </button>
+              </td>
+
+              <td>
+                <a
+                  class="tasks-page__details-link"
+                  [routerLink]="['/task', task.id]"
+                  title="View details"
+                  aria-label="View task details"
+                >
+                  👁
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
