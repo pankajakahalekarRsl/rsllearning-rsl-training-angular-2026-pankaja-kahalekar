@@ -1,0 +1,123 @@
+.tasks-page {
+  max-width: 68.75rem;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.tasks-page h2 {
+  margin-bottom: 1rem;
+  color: #3774f8;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.tasks-page__subtitle {
+  color: #3774f8;
+  text-align: center;
+}
+
+.tasks-page__table-container {
+  border: 0.0625rem solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+.tasks-page__tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tasks-page__tasks-table thead {
+  background: #f8fafc;
+}
+
+.tasks-page__tasks-table th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-bottom: 0.0625rem solid #e5e7eb;
+}
+
+.tasks-page__tasks-table td {
+  padding: 1rem 1.25rem;
+  color: #374151;
+  border-bottom: 0.0625rem solid #e5e7eb;
+}
+
+.tasks-page__tasks-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tasks-page__tasks-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.tasks-page__tasks-table tr.tasks-page__completed {
+  background: #eceff6;
+}
+
+.tasks-page__tasks-table tr.tasks-page__completed .tasks-page__task-title {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+.tasks-page__task-title {
+  min-width: 18.75rem;
+  font-weight: 500;
+}
+
+.tasks-page__status {
+  display: inline-block;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.tasks-page__completed-status {
+  color: #3774f8;
+  background: #c1d1f4;
+  width: max-content;
+}
+
+.tasks-page__pending-status {
+  color: #818080;
+  background: #f0ebeb;
+}
+
+.tasks-page__toggle-button,
+.tasks-page__details-button {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tasks-page__toggle-button {
+  border: 0.0625rem solid #3774f8;
+  background: white;
+  color: #3774f8;
+}
+
+.tasks-page__toggle-button:hover {
+  background: #eff6ff;
+}
+
+.tasks-page__details-link {
+  font-size: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tasks-page__details-link:hover {
+  opacity: 0.7;
+}
+
+.tasks-page__message {
+  padding: 2.5rem;
+  text-align: center;
+  color: #64748b;
+}

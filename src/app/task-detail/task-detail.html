@@ -1,0 +1,81 @@
+<div class="task-detail-page">
+  @if (loading()) {
+    <div class="task-detail-page__message">
+      <div class="task-detail-page__spinner"></div>
+      <p>Loading task...</p>
+    </div>
+  } @else if (task()) {
+    <div class="task-detail-page__card">
+      <h2 class="task-detail-page__title">
+        {{ task()!.title | titlecase }}
+      </h2>
+
+      <div class="task-detail-page__info">
+        <div class="task-detail-page__row">
+          <div class="task-detail-page__label">ID</div>
+
+          <div class="task-detail-page__value">
+            {{ task()!.id }}
+          </div>
+        </div>
+
+        <div class="task-detail-page__row">
+          <div class="task-detail-page__label">Status</div>
+
+          <div class="task-detail-page__value">
+            @if (task()!.completed) {
+              <span class="task-detail-page__status task-detail-page__status--completed">
+                ✓ Completed
+              </span>
+            } @else {
+              <span class="task-detail-page__status task-detail-page__status--pending">
+                ✕ Pending
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="task-detail-page__row">
+          <div class="task-detail-page__label">Priority</div>
+
+          <div class="task-detail-page__value">
+            @switch (task()!.priority) {
+              @case (3) {
+                <span class="task-detail-page__priority task-detail-page__priority--low">
+                  {{ task()!.priority | priorityLabel }}
+                </span>
+              }
+              @case (2) {
+                <span class="task-detail-page__priority task-detail-page__priority--medium">
+                  {{ task()!.priority | priorityLabel }}
+                </span>
+              }
+              @case (1) {
+                <span class="task-detail-page__priority task-detail-page__priority--high">
+                  {{ task()!.priority | priorityLabel }}
+                </span>
+              }
+              @default {
+                <span class="task-detail-page__priority task-detail-page__priority--unknown">
+                  {{ task()!.priority | priorityLabel }}
+                </span>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="task-detail-page__row">
+          <div class="task-detail-page__label">Due Date</div>
+
+          <div class="task-detail-page__value">
+            {{ task()!.dueDate | date: 'medium' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="task-detail-page__message">
+      <p>Task not available.</p>
+    </div>
+  }
+</div>

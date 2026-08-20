@@ -9,7 +9,7 @@ import { Component } from '@angular/core';
   `,
   styles: [`
     footer {
-      background-color: rgb(203, 202, 202);
+      background-color: #f0ebeb;
       text-align: center;
       position: fixed;
       bottom: 0;
